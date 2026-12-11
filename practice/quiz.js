@@ -149,8 +149,42 @@
     });
     return p.keepOrder ? out : shuffle(out);
   }
+  const [resume, retry, practiceScore] = ({
+    en: ['Resume', 'Retry missed questions', 'Practice score'],
+    de: ['Fortsetzen', 'Falsche Antworten wiederholen', 'Übungsergebnis'],
+    tr: ['Devam et', 'Yanlış yaptığın soruları tekrar çöz', 'Alıştırma puanı'],
+    ar: ['متابعة', 'أعد محاولة الأسئلة التي أخطأت فيها', 'نتيجة التدريب']
+  })[['en', 'de', 'tr', 'ar'].includes(cfg.lang) ? cfg.lang : 'en'];
+  const progressKey = p => 'progress-' + cfg.id + '-' + p.id;
+  const identity = q => JSON.stringify([q.id, q.q, q.a, q.c, q.img]);
+  let attemptDay;
+  function progress(p) {
+    try {
+      const saved = JSON.parse(store.get(progressKey(p)));
+      if (!saved || saved.day !== today() || !Array.isArray(saved.items) ||
+          !Array.isArray(saved.answers) || saved.items.length !== p.n || saved.items.length !== saved.answers.length ||
+          !Number.isInteger(saved.i) || saved.i < 0 || saved.i >= saved.items.length ||
+          !saved.answers.some(a => a >= 0)) return null;
+      const bank = new Map(pool.questions.map(q => [q.id, q]));
+      const questions = saved.items.map(([id, signature]) => {
+        const q = bank.get(id);
+        return q && identity(q) === signature ? q : null;
+      });
+      if (!questions.every((q, k) => q && Number.isInteger(saved.answers[k]) &&
+          saved.answers[k] >= -1 && saved.answers[k] < q.a.length)) return null;
+      return { questions, answers: saved.answers, index: saved.i };
+    } catch (_) { return null; }
+  }
   function start(pid, topic) {
     const want = cfg.parts.find(p => p.id === pid);
+    const saved = !topic && progress(want);
+    if (saved) {
+      part = want; mode = 'exam'; attemptDay = today();
+      qs = saved.questions; answers = saved.answers; i = saved.index;
+      T('quiz_resume', { exam: cfg.id, part: part.id });
+      render(); window.scrollTo({ top: app.offsetTop - 12 }); return;
+    }
+    attemptDay = null;
     if (pay && !unlocked()) {
       if (!topic && store.get(usedKey(want)) === today()) return wall(want, 'day');
       if (topic && (want.topics || []).indexOf(topic) > 0) return wall(want, 'topic');
@@ -163,6 +197,11 @@
   function render() {
     const q = qs[i], a = answers[i];
     const done = answers.filter(x => x >= 0).length, right = answers.filter((x, k) => x === qs[k].c).length;
+    if (mode === 'exam' && done && attemptDay === today()) {
+      store.set(progressKey(part), JSON.stringify({
+        day: attemptDay, items: qs.map(q => [q.id, identity(q)]), answers, i
+      }));
+    }
     const tr = showTr && q.qe;
     app.innerHTML = `<div class="bar"><span>${L.qof(i + 1, qs.length)}</span><span>${L.score(right, done - right)}</span></div>
       <div class="prog"><i style="width:${(done / qs.length) * 100}%"></i></div>
@@ -174,7 +213,14 @@
       ${q.qe ? `<button class="sec" id="trb">${showTr ? L.trOff : L.tr}</button>` : ''}
       ${i < qs.length - 1 ? `<button id="next" ${a < 0 ? 'class="sec"' : ''}>${L.next}</button>` : `<button id="finish">${L.finish}</button>`}</div>
       ${mode === 'exam' ? `<p class="small">${L.passmark(part.pass, part.n)}</p>` : ''}`;
-    app.querySelectorAll('.opts button').forEach(b => b.onclick = () => { answers[i] = +b.dataset.k; if (mode === 'exam' && !unlocked()) store.set(usedKey(part), today()); render(); });
+    app.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+      answers[i] = +b.dataset.k;
+      if (mode === 'exam' && !attemptDay) {
+        attemptDay = today();
+        if (!unlocked()) store.set(usedKey(part), attemptDay);
+      }
+      render();
+    });
     $('#prev', app).onclick = () => { i--; render(); };
     $('#trb', app) && ($('#trb', app).onclick = () => { showTr = !showTr; render(); });
     $('#next', app) && ($('#next', app).onclick = () => { i++; render(); });
@@ -184,17 +230,28 @@
     const right = answers.filter((x, k) => x === qs[k].c).length, n = qs.length, pct = Math.round(right / n * 100);
     const need = mode === 'exam' && n === part.n ? part.pass : Math.ceil(n * part.pass / part.n), pass = right >= need;
     const key = 'best-' + cfg.id + '-' + part.id; const best = Math.max(+(store.get(key) || 0), mode === 'exam' ? pct : 0);
-    if (mode === 'exam') store.set(key, best);
-    T('quiz_complete', { exam: cfg.id, part: part.id, mode: mode, score: pct, pass: pass });
+    if (mode === 'exam') {
+      store.set(key, best);
+      if (attemptDay === today()) store.set(progressKey(part), '');
+    }
+    if (mode === 'review') T('quiz_retry_complete', { exam: cfg.id, part: part.id, score: pct });
+    else T('quiz_complete', { exam: cfg.id, part: part.id, mode: mode, score: pct, pass: pass });
     const wrong = qs.map((q, k) => ({ q, a: answers[k] })).filter(x => x.a !== x.q.c);
     const locked = !!pay && !unlocked(), hidden = locked ? Math.max(0, wrong.filter(x => x.q.x).length - 3) : 0;
+    const missed = wrong.filter(x => x.a >= 0).map(x => x.q);
     let shown = 0; const expOk = x => !locked || (x.q.x && ++shown <= 3);
-    app.innerHTML = `<div class="result ${pass ? 'pass' : 'fail'}"><h3>${pass ? L.pass : L.fail}: ${right} ${L.of} ${n} (${pct}%)</h3>
-      <p>${mode === 'exam' ? (pass ? L.passed : L.failed(need)) : L.topicDone}${best && mode === 'exam' ? L.best(best) : ''}</p></div>
-      ${locked ? `<div class="card buy"><h3>${pass ? L.resPass : L.resFail}</h3><ul><li>${L.inc1}</li><li>${L.inc2}</li><li>${L.inc3}</li></ul><p>${L.inc4(pay.price)}</p><p style="margin:0">${buyLink()}</p>${trust()}</div>` : ''}
+    app.innerHTML = `<div class="result ${pass ? 'pass' : 'fail'}"><h3>${mode === 'review' ? practiceScore : pass ? L.pass : L.fail}: ${right} ${L.of} ${n} (${pct}%)</h3>
+      <p>${mode === 'exam' ? (pass ? L.passed : L.failed(need)) : mode === 'review' ? '' : L.topicDone}${best && mode === 'exam' ? L.best(best) : ''}</p></div>
+      ${missed.length ? `<p><button id="retry">${retry} (${missed.length})</button></p>` : ''}
+      ${locked && mode !== 'review' ? `<div class="card buy"><h3>${pass ? L.resPass : L.resFail}</h3><ul><li>${L.inc1}</li><li>${L.inc2}</li><li>${L.inc3}</li></ul><p>${L.inc4(pay.price)}</p><p style="margin:0">${buyLink()}</p>${trust()}</div>` : ''}
       <div class="cta">${cfg.cta}</div>
       <div class="nav"><button id="again">${L.again}</button>${cfg.parts.length > 1 ? `<button class="sec" id="menu">${L.menu}</button>` : ''}</div>
       ${wrong.length ? `<h3>${L.review} (${wrong.length})</h3>` + wrong.map(x => `<div class="rev"><p>${esc(x.q.q)}</p><p class="okt">${L.correct} ${AB[x.q.c]}. ${esc(x.q.a[x.q.c])}</p>${x.q.x && expOk(x) ? `<p class="exp">${esc(x.q.x)}</p>` : ''}${x.a >= 0 ? `<p class="badt">${L.yours} ${AB[x.a]}. ${esc(x.q.a[x.a])}</p>` : `<p class="badt">${L.none}</p>`}</div>`).join('') + (hidden ? `<div class="card buy"><p>${L.moreExp(hidden)}</p><p style="margin:0">${buyLink()}</p></div>` : '') : ''}`;
+    if (missed.length) $('#retry', app).onclick = () => {
+      mode = 'review'; qs = shuffle(missed); answers = qs.map(() => -1); i = 0;
+      T('quiz_retry_start', { exam: cfg.id, part: part.id, count: qs.length });
+      render(); window.scrollTo({ top: app.offsetTop - 12 });
+    };
     $('#again', app).onclick = () => start(part.id);
     $('#menu', app) && ($('#menu', app).onclick = menu);
     window.scrollTo({ top: app.offsetTop - 12 });
@@ -202,8 +259,9 @@
   function menu() {
     const top = pay && !unlocked() ? `<div class="card buy"><h3>${L.fullT}</h3><p>${L.wallP(pay.price)}</p><p style="margin:0">${buyLink()} &nbsp; <a href="#" id="ul2">${L.have}</a></p>${trust()}</div>` : '';
     app.innerHTML = top + cfg.parts.map(p => {
+      const saved = progress(p);
       const tops = (p.topics || []).map(id => pool.sections.find(s => s.id === id)).filter(Boolean);
-      return `<div class="card"><h3>${esc(p.title)}</h3><p>${L.desc(p.n, p.pass)}${p.note ? ' ' + esc(p.note) : ''}</p><button data-start="${p.id}">${L.start}</button>
+      return `<div class="card"><h3>${esc(p.title)}</h3><p>${L.desc(p.n, p.pass)}${p.note ? ' ' + esc(p.note) : ''}</p><button data-start="${p.id}">${saved ? resume + " (" + saved.answers.filter(a => a >= 0).length + "/" + saved.questions.length + ")" : L.start}</button>
       ${tops.length ? `<details><summary>${L.topic}</summary><ul class="topics">${tops.map((s, k) => `<li><a href="#" data-part="${p.id}" data-topic="${s.id}">${k > 0 && !unlocked() ? '🔒 ' : ''}${esc(s.title)}</a></li>`).join('')}</ul></details>` : ''}</div>`;
     }).join('') + (unlocked() || !pay ? '' : `<p class="small">${L.freeNote}${pay ? ` <a href="#" id="ul">${L.wallAll}</a>` : ''}</p>${helpLink()}`);
     ['#ul', '#ul2'].forEach(id => { $(id, app) && ($(id, app).onclick = e => { e.preventDefault(); wall(cfg.parts[0], 'all'); }); });
