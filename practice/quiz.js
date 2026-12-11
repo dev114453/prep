@@ -3,7 +3,7 @@
   const cfg = window.QUIZ; const $ = (s, r = document) => r.querySelector(s);
   const app = $('#app'); if (!app || !cfg) return;
   const LALL = {
-    en: { resFail: 'Practise until you pass', resPass: 'Make it three passes in a row', inc1: 'Unlimited practice tests, not just one a day', inc2: 'Every topic, so you can drill your weak spots', inc3: 'The explanation for every question you miss', inc4: p => `One-time ${p}. No subscription, no account.`, moreExp: n => `${n} more explanations are in the full version.`,
+    en: { trust: 'Secure checkout by Gumroad (card or Google Pay). 14-day refund, no questions asked.', help: 'Problem paying or unlocking? Write to us', helpSub: 'Help with ', helpBody: 'Tell us what happened (for example the step where it stopped). If you paid, add the email you used.', resFail: 'Practise until you pass', resPass: 'Make it three passes in a row', inc1: 'Unlimited practice tests, not just one a day', inc2: 'Every topic, so you can drill your weak spots', inc3: 'The explanation for every question you miss', inc4: p => `One-time ${p}. No subscription, no account.`, moreExp: n => `${n} more explanations are in the full version.`,
       qof: (a, b) => `Question ${a} of ${b}`, score: (r, w) => `${r} correct · ${w} wrong`, why: 'Why:', back: 'Back', next: 'Next', finish: 'Finish',
       passmark: (p, n) => `Pass mark: ${p} of ${n} (${Math.round(p / n * 100)}%).`, pass: 'Pass', fail: 'Not yet', of: 'of',
       passed: 'You would have passed this practice test. Aim for 90% or more three times in a row before the real one.',
@@ -16,7 +16,7 @@
       keyPh: 'Email you paid with (or licence key)', verify: 'Unlock', bad: 'We could not find a purchase for that. Check the spelling, or paste the licence key from your receipt email.',
       waiting: 'Waiting for your payment. This page unlocks by itself when it is done.', paid: 'Payment received. The full version is unlocked on this device. Thank you!', neterr: 'Could not check the key. Check your connection and try again.',
       done: 'Unlocked. Thank you!', tomorrow: 'Your free test comes back tomorrow.', freeNote: 'Free: one full test per day and the first topic of each test.', fullT: 'Get the full version' },
-    de: { resFail: 'Üben, bis Sie bestehen', resPass: 'Bleiben Sie sicher über der Bestehensgrenze', inc1: 'Unbegrenzt viele Tests, nicht nur einer pro Tag', inc2: 'Alle Themen, damit Sie gezielt Schwächen üben', inc3: 'Die Erklärung zu jeder falsch beantworteten Frage', inc4: p => `Einmalig ${p}. Kein Abo, kein Konto.`, moreExp: n => `${n} weitere Erklärungen gibt es in der Vollversion.`,
+    de: { trust: 'Sichere Zahlung über Gumroad (Karte oder Google Pay). 14 Tage Geld zurück, ohne Angabe von Gründen.', help: 'Probleme beim Bezahlen oder Freischalten? Schreiben Sie uns', helpSub: 'Hilfe zu ', helpBody: 'Was ist passiert (zum Beispiel bei welchem Schritt es hängen blieb)? Wenn Sie bezahlt haben, nennen Sie bitte die E-Mail-Adresse, mit der Sie bezahlt haben.', resFail: 'Üben, bis Sie bestehen', resPass: 'Bleiben Sie sicher über der Bestehensgrenze', inc1: 'Unbegrenzt viele Tests, nicht nur einer pro Tag', inc2: 'Alle Themen, damit Sie gezielt Schwächen üben', inc3: 'Die Erklärung zu jeder falsch beantworteten Frage', inc4: p => `Einmalig ${p}. Kein Abo, kein Konto.`, moreExp: n => `${n} weitere Erklärungen gibt es in der Vollversion.`,
       qof: (a, b) => `Frage ${a} von ${b}`, score: (r, w) => `${r} richtig · ${w} falsch`, why: 'Erklärung:', back: 'Zurück', next: 'Weiter', finish: 'Auswerten',
       passmark: (p, n) => `Bestanden ab ${p} von ${n} richtigen Antworten.`, pass: 'Bestanden', fail: 'Noch nicht bestanden', of: 'von',
       passed: 'Mit diesem Ergebnis hätten Sie den Test bestanden. Üben Sie weiter, bis Sie sicher über 90 % liegen.',
@@ -29,7 +29,7 @@
       keyPh: 'E-Mail-Adresse vom Kauf (oder Lizenzschlüssel)', verify: 'Freischalten', bad: 'Dazu wurde kein Kauf gefunden. Prüfen Sie die Schreibweise oder fügen Sie den Lizenzschlüssel aus der Kaufbestätigung ein.',
       waiting: 'Wir warten auf Ihre Zahlung. Diese Seite wird danach automatisch freigeschaltet.', paid: 'Zahlung erhalten. Die Vollversion ist auf diesem Gerät freigeschaltet. Vielen Dank!', neterr: 'Der Schlüssel konnte nicht geprüft werden. Bitte prüfen Sie Ihre Verbindung.',
       done: 'Freigeschaltet. Vielen Dank!', tomorrow: 'Morgen ist wieder ein Test kostenlos.', freeNote: 'Kostenlos: ein kompletter Test pro Tag und das erste Thema.', fullT: 'Vollversion freischalten' },
-    tr: { resFail: 'Geçene kadar çalışın', resPass: 'Başarınızı koruyun', inc1: 'Sınırsız deneme sınavı, günde bir değil', inc2: 'Tüm konular: zayıf yerlerinizi çalışın', inc3: 'Yanlış yaptığınız her sorunun açıklaması', inc4: p => `Tek seferlik ${p}. Abonelik yok, hesap yok.`, moreExp: n => `${n} açıklama daha tam sürümde.`,
+    tr: { trust: 'Gumroad ile güvenli ödeme (kart veya Google Pay). 14 gün içinde koşulsuz iade.', help: 'Ödeme veya kilit açma sorunu mu var? Bize yazın', helpSub: 'Yardım: ', helpBody: 'Ne olduğunu yazın (örneğin hangi adımda takıldı). Ödeme yaptıysanız kullandığınız e-posta adresini ekleyin.', resFail: 'Geçene kadar çalışın', resPass: 'Başarınızı koruyun', inc1: 'Sınırsız deneme sınavı, günde bir değil', inc2: 'Tüm konular: zayıf yerlerinizi çalışın', inc3: 'Yanlış yaptığınız her sorunun açıklaması', inc4: p => `Tek seferlik ${p}. Abonelik yok, hesap yok.`, moreExp: n => `${n} açıklama daha tam sürümde.`,
       qof: (a, b) => `Soru ${a} / ${b}`, score: (r, w) => `${r} doğru · ${w} yanlış`, why: 'Açıklama:', back: 'Geri', next: 'İleri', finish: 'Bitir',
       passmark: (p, n) => `Geçmek için ${n} sorudan ${p} doğru gerekir.`, pass: 'Geçtiniz', fail: 'Henüz olmadı', of: '/',
       passed: 'Bu sonuçla testi geçerdiniz. %90 ve üzerini rahatça alana kadar çalışmaya devam edin.',
@@ -42,7 +42,7 @@
       keyPh: 'Ödemede kullandığınız e-posta (veya lisans anahtarı)', verify: 'Kilidi aç', bad: 'Bu bilgiyle bir satın alma bulunamadı. Yazımı kontrol edin veya makbuz e-postasındaki lisans anahtarını yapıştırın.',
       waiting: 'Ödemeniz bekleniyor. Tamamlandığında bu sayfa kendiliğinden açılır.', paid: 'Ödeme alındı. Tam sürüm bu cihazda açıldı. Teşekkürler!', neterr: 'Kontrol edilemedi. Bağlantınızı kontrol edip tekrar deneyin.',
       done: 'Kilit açıldı. Teşekkürler!', tomorrow: 'Ücretsiz testiniz yarın yenilenir.', freeNote: 'Ücretsiz: günde bir tam test ve her testin ilk konusu.', fullT: 'Tam sürümü alın' },
-    ar: { resFail: 'تدرّب حتى تنجح', resPass: 'حافظ على مستوى نجاحك', inc1: 'اختبارات تدريبية غير محدودة، وليس اختبارًا واحدًا يوميًا', inc2: 'كل المواضيع لتتدرّب على نقاط ضعفك', inc3: 'شرح لكل سؤال تخطئ فيه', inc4: p => `مرة واحدة ${p}. بلا اشتراك وبلا حساب.`, moreExp: n => `${n} شروح إضافية في النسخة الكاملة.`,
+    ar: { trust: 'دفع آمن عبر Gumroad (بطاقة أو Google Pay). استرداد خلال 14 يومًا دون سؤال.', help: 'مشكلة في الدفع أو فتح النسخة؟ راسلنا', helpSub: 'مساعدة: ', helpBody: 'أخبرنا بما حدث (مثل الخطوة التي توقف عندها). إذا دفعت، فاذكر البريد الإلكتروني الذي استخدمته.', resFail: 'تدرّب حتى تنجح', resPass: 'حافظ على مستوى نجاحك', inc1: 'اختبارات تدريبية غير محدودة، وليس اختبارًا واحدًا يوميًا', inc2: 'كل المواضيع لتتدرّب على نقاط ضعفك', inc3: 'شرح لكل سؤال تخطئ فيه', inc4: p => `مرة واحدة ${p}. بلا اشتراك وبلا حساب.`, moreExp: n => `${n} شروح إضافية في النسخة الكاملة.`,
       qof: (a, b) => `السؤال ${a} من ${b}`, score: (r, w) => `${r} صحيحة · ${w} خاطئة`, why: 'الشرح:', back: 'السابق', next: 'التالي', finish: 'إنهاء',
       passmark: (p, n) => `للنجاح تحتاج إلى ${p} إجابة صحيحة من ${n}.`, pass: 'ناجح', fail: 'لم تنجح بعد', of: 'من',
       passed: 'بهذه النتيجة كنت ستنجح في الاختبار. واصل التدرّب حتى تتجاوز 90٪ بثبات.',
@@ -74,7 +74,11 @@
   const unlocked = () => !!pay && store.get('unlock-' + pay.sku) === '1';
   const usedKey = p => 'used-' + cfg.id + '-' + p.id;
   const token = () => { let t = store.get('buy-token'); if (!t) { const a = new Uint8Array(16); crypto.getRandomValues(a); t = [...a].map(b => b.toString(16).padStart(2, '0')).join(''); store.set('buy-token', t); } return t; };
-  const buyLink = () => `<a class="btn buygo" href="${pay.url}?t=${token()}" target="_blank" rel="noopener">${L.buy(pay.price)}</a>`;
+  const buyLink = () => `<a class="btn buygo" href="${pay.url}?wanted=true&t=${token()}" target="_blank" rel="noopener">${L.buy(pay.price)}</a>`;
+  const SUPPORT = 'hello@start21.online';
+  const helpLink = () => { const sub = L.helpSub + (document.title.split(':')[0] || cfg.id).slice(0, 60); const body = L.helpBody + '\n\n(' + location.pathname + (pay ? ' · ' + pay.sku : '') + ')';
+    return `<p class="small help">${L.help}: <a href="mailto:${SUPPORT}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}" onclick="window.s21&&window.s21('help_click')">${SUPPORT}</a></p>`; };
+  const trust = () => `<p class="small trust">${L.trust}</p>`;
   const grant = k => { store.set('unlock-' + pay.sku, '1'); if (k) store.set('key-' + pay.sku, k); store.set('pending-' + pay.sku, ''); };
   let poll = null;
   function watch(note) {            // after the buyer opens the checkout: ask the unlock service until the sale shows up
@@ -96,7 +100,7 @@
   function wall(p, kind) {
     T('wall_view', { exam: cfg.id, kind: kind });
     app.innerHTML = `<div class="card wall"><h3>${kind === 'topic' ? L.wallTopic : kind === 'all' ? L.wallAll : L.wallT(esc(p.title))}</h3>
-      ${pay ? `<p>${L.wallP(pay.price)}</p><p>${buyLink()}</p><details><summary>${L.have}</summary><p><input id="key" placeholder="${L.keyPh}" autocomplete="email" autocapitalize="off" spellcheck="false"> <button id="vk">${L.verify}</button></p><p id="km" class="small"></p></details>` : ''}
+      ${pay ? `<p>${L.wallP(pay.price)}</p><p>${buyLink()}</p><details><summary>${L.have}</summary><p><input id="key" placeholder="${L.keyPh}" autocomplete="email" autocapitalize="off" spellcheck="false"> <button id="vk">${L.verify}</button></p><p id="km" class="small"></p></details>${trust()}${helpLink()}` : ''}
       ${kind === 'day' ? `<p class="small">${L.tomorrow}</p>` : ''}</div><div class="cta">${cfg.cta}</div><div class="nav"><button class="sec" id="menu">${L.menu}</button></div>`;
     $('#menu', app).onclick = menu;
     if (pay) $('#vk', app).onclick = () => {
@@ -133,7 +137,7 @@
     }
     part = want; mode = topic ? 'topic' : 'exam'; T('quiz_start', { exam: cfg.id, part: want.id, mode: mode });
     qs = topic ? shuffle(pool.questions.filter(q => q.s === topic)) : draw(part);
-    if (!qs.length) { app.innerHTML = `<p>${L.err}</p>`; return; }
+    if (!qs.length) { app.innerHTML = `<p>${L.err}</p>${helpLink()}`; return; }
     i = 0; answers = new Array(qs.length).fill(-1); render(); window.scrollTo({ top: app.offsetTop - 12 });
   }
   function render() {
@@ -167,7 +171,7 @@
     let shown = 0; const expOk = x => !locked || (x.q.x && ++shown <= 3);
     app.innerHTML = `<div class="result ${pass ? 'pass' : 'fail'}"><h3>${pass ? L.pass : L.fail}: ${right} ${L.of} ${n} (${pct}%)</h3>
       <p>${mode === 'exam' ? (pass ? L.passed : L.failed(need)) : L.topicDone}${best && mode === 'exam' ? L.best(best) : ''}</p></div>
-      ${locked ? `<div class="card buy"><h3>${pass ? L.resPass : L.resFail}</h3><ul><li>${L.inc1}</li><li>${L.inc2}</li><li>${L.inc3}</li></ul><p>${L.inc4(pay.price)}</p><p style="margin:0">${buyLink()}</p></div>` : ''}
+      ${locked ? `<div class="card buy"><h3>${pass ? L.resPass : L.resFail}</h3><ul><li>${L.inc1}</li><li>${L.inc2}</li><li>${L.inc3}</li></ul><p>${L.inc4(pay.price)}</p><p style="margin:0">${buyLink()}</p>${trust()}</div>` : ''}
       <div class="cta">${cfg.cta}</div>
       <div class="nav"><button id="again">${L.again}</button>${cfg.parts.length > 1 ? `<button class="sec" id="menu">${L.menu}</button>` : ''}</div>
       ${wrong.length ? `<h3>${L.review} (${wrong.length})</h3>` + wrong.map(x => `<div class="rev"><p>${esc(x.q.q)}</p><p class="okt">${L.correct} ${AB[x.q.c]}. ${esc(x.q.a[x.q.c])}</p>${x.q.x && expOk(x) ? `<p class="exp">${esc(x.q.x)}</p>` : ''}${x.a >= 0 ? `<p class="badt">${L.yours} ${AB[x.a]}. ${esc(x.q.a[x.a])}</p>` : `<p class="badt">${L.none}</p>`}</div>`).join('') + (hidden ? `<div class="card buy"><p>${L.moreExp(hidden)}</p><p style="margin:0">${buyLink()}</p></div>` : '') : ''}`;
@@ -176,16 +180,16 @@
     window.scrollTo({ top: app.offsetTop - 12 });
   }
   function menu() {
-    const top = pay && !unlocked() ? `<div class="card buy"><h3>${L.fullT}</h3><p>${L.wallP(pay.price)}</p><p style="margin:0">${buyLink()} &nbsp; <a href="#" id="ul2">${L.have}</a></p></div>` : '';
+    const top = pay && !unlocked() ? `<div class="card buy"><h3>${L.fullT}</h3><p>${L.wallP(pay.price)}</p><p style="margin:0">${buyLink()} &nbsp; <a href="#" id="ul2">${L.have}</a></p>${trust()}</div>` : '';
     app.innerHTML = top + cfg.parts.map(p => {
       const tops = (p.topics || []).map(id => pool.sections.find(s => s.id === id)).filter(Boolean);
       return `<div class="card"><h3>${esc(p.title)}</h3><p>${L.desc(p.n, p.pass)}${p.note ? ' ' + esc(p.note) : ''}</p><button data-start="${p.id}">${L.start}</button>
       ${tops.length ? `<details><summary>${L.topic}</summary><ul class="topics">${tops.map((s, k) => `<li><a href="#" data-part="${p.id}" data-topic="${s.id}">${k > 0 && !unlocked() ? '🔒 ' : ''}${esc(s.title)}</a></li>`).join('')}</ul></details>` : ''}</div>`;
-    }).join('') + (unlocked() || !pay ? '' : `<p class="small">${L.freeNote}${pay ? ` <a href="#" id="ul">${L.wallAll}</a>` : ''}</p>`);
+    }).join('') + (unlocked() || !pay ? '' : `<p class="small">${L.freeNote}${pay ? ` <a href="#" id="ul">${L.wallAll}</a>` : ''}</p>${helpLink()}`);
     ['#ul', '#ul2'].forEach(id => { $(id, app) && ($(id, app).onclick = e => { e.preventDefault(); wall(cfg.parts[0], 'all'); }); });
     watch(true);
     app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => start(b.dataset.start));
     app.querySelectorAll('[data-topic]').forEach(a => a.onclick = e => { e.preventDefault(); start(a.dataset.part, a.dataset.topic); });
   }
-  fetch(cfg.data).then(r => r.json()).then(d => { pool = d; menu(); }).catch(e => { try { console.error('quiz load failed', e); } catch (_) {} app.innerHTML = `<p>${L.err}</p>`; });
+  fetch(cfg.data).then(r => r.json()).then(d => { pool = d; menu(); }).catch(e => { try { console.error('quiz load failed', e); } catch (_) {} app.innerHTML = `<p>${L.err}</p>${helpLink()}`; });
 })();
