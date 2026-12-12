@@ -93,6 +93,18 @@
     return `<p class="small help">${L.help}: <a href="mailto:${SUPPORT}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}" onclick="window.s21&&window.s21('help_click')">${SUPPORT}</a></p>`; };
   const trust = () => `<p class="small trust">${L.trust}</p>`;
   const grant = k => { store.set('unlock-' + pay.sku, '1'); if (k) store.set('key-' + pay.sku, k); store.set('pending-' + pay.sku, ''); };
+  // Refresh the current screen without scoring a completed exam a second time.
+  function showUnlock() {
+    clearInterval(poll); poll = null;
+    if (app.querySelector('#again')) showResults();
+    else if (!app.querySelector('.opts')) menu();
+    const ok = document.createElement('div');
+    ok.className = 'result pass'; ok.setAttribute('role', 'status');
+    ok.textContent = L.paid; app.prepend(ok);
+  }
+  window.addEventListener('storage', e => {
+    if (pool && pay && e.key === 'unlock-' + pay.sku && unlocked()) showUnlock();
+  });
   let poll = null;
   function watch(note) {            // after the buyer opens the checkout: ask the unlock service until the sale shows up
     if (!pay || !pay.api || unlocked() || poll) return;
@@ -110,8 +122,7 @@
         poll = null;
         grant(d.key);
         sold(d.key);
-        const inTest = !!app.querySelector('.opts'); if (!inTest) menu();
-        const ok = document.createElement('div'); ok.className = 'result pass'; ok.innerHTML = `<p style="margin:0"><b>${L.paid}</b></p>`; app.prepend(ok);
+        showUnlock();
       }).catch(() => {}).finally(() => { checking = false; });
     }, 4000);
   }
@@ -224,18 +235,20 @@
     $('#prev', app).onclick = () => { i--; render(); };
     $('#trb', app) && ($('#trb', app).onclick = () => { showTr = !showTr; render(); });
     $('#next', app) && ($('#next', app).onclick = () => { i++; render(); });
-    $('#finish', app) && ($('#finish', app).onclick = finish);
+    $('#finish', app) && ($('#finish', app).onclick = () => showResults(true));
   }
-  function finish() {
+  function showResults(completed = false) {
     const right = answers.filter((x, k) => x === qs[k].c).length, n = qs.length, pct = Math.round(right / n * 100);
     const need = mode === 'exam' && n === part.n ? part.pass : Math.ceil(n * part.pass / part.n), pass = right >= need;
     const key = 'best-' + cfg.id + '-' + part.id; const best = Math.max(+(store.get(key) || 0), mode === 'exam' ? pct : 0);
-    if (mode === 'exam') {
-      store.set(key, best);
-      if (attemptDay === today()) store.set(progressKey(part), '');
+    if (completed) {
+      if (mode === 'exam') {
+        store.set(key, best);
+        if (attemptDay === today()) store.set(progressKey(part), '');
+      }
+      if (mode === 'review') T('quiz_retry_complete', { exam: cfg.id, part: part.id, score: pct });
+      else T('quiz_complete', { exam: cfg.id, part: part.id, mode: mode, score: pct, pass: pass });
     }
-    if (mode === 'review') T('quiz_retry_complete', { exam: cfg.id, part: part.id, score: pct });
-    else T('quiz_complete', { exam: cfg.id, part: part.id, mode: mode, score: pct, pass: pass });
     const wrong = qs.map((q, k) => ({ q, a: answers[k] })).filter(x => x.a !== x.q.c);
     const locked = !!pay && !unlocked(), hidden = locked ? Math.max(0, wrong.filter(x => x.q.x).length - 3) : 0;
     const missed = wrong.filter(x => x.a >= 0).map(x => x.q);
