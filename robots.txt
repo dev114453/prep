@@ -1,3 +1,4 @@
 User-agent: *
+Disallow: /_tools_seo/
 Allow: /
 Sitemap: https://prep.start21.online/sitemap.xml
