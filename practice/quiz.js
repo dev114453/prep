@@ -154,7 +154,7 @@
   function draw(p) {
     let out = [];
     p.picks.forEach(pk => {
-      const all = pool.questions.filter(q => q.id.startsWith(pk.pre));
+      const all = pool.questions.filter(q => pk.sec ? q.s === pk.sec : q.id.startsWith(pk.pre));
       if (pk.group) { const g = {}; all.forEach(q => (g[q.g] = g[q.g] || []).push(q)); Object.keys(g).forEach(k => out.push(g[k][Math.floor(Math.random() * g[k].length)])); }
       else out = out.concat(shuffle(all.slice()).slice(0, pk.n));
     });
