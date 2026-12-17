@@ -1,7 +1,35 @@
 /* Practice test engine: one question per group (like the real exam) or every question in a topic. Runs fully in the browser. */
 (function () {
+  function quizResultApp(id) {
+    const apps = {
+      grol: ['GROL', 'grol', 'hub_fcc-grol-exam'],
+      part107: ['FAA Part 107', 'dronepilot', 'part107'],
+      epa608: ['EPA 608', 'trades', 'epa608'],
+      canada: ['Canadian ham radio', 'canham', 'canada'],
+      tech: ['US ham Technician', 'hamtech', 'hub_ham-technician-exam'],
+      general: ['US ham General', 'hamgeneral', 'hub_ham-general-exam'],
+      extra: ['US ham Extra', 'hamextra', 'hub_ham-extra-exam'],
+      gmdss: ['GMDSS', 'gmdss', 'gmdss'],
+      cdl: ['CDL', 'cdl', 'cdl'],
+      captain: ['captain', 'radiomarine', 'captain']
+    };
+    if (!Object.prototype.hasOwnProperty.call(apps, id)) return null;
+    const [exam, app, campaign] = apps[id];
+    return { exam, packageId: 'com.developer1021.' + app, campaign };
+  }
+
+  function resultAppUrl({ packageId, campaign }) {
+    const referrer = encodeURIComponent(`utm_source=web&utm_medium=practice&utm_campaign=${campaign}&utm_content=quiz_result`);
+    return `https://play.google.com/store/apps/details?id=${packageId}&referrer=${referrer}`;
+  }
   const cfg = window.EXAM; const $ = (s, r = document) => r.querySelector(s);
   const app = $('#app'); let pool = null, qs = [], i = 0, answers = [], mode = 'exam';
+  const T = (name, data) => {
+    try {
+      if (window.s21) window.s21(name, data);
+      else if (window.gtag) window.gtag('event', name, data);
+    } catch (e) {}
+  };
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
@@ -44,11 +72,35 @@
     const key = 'best-' + cfg.id + '-' + app.dataset.part; const best = Math.max(+(store.get(key) || 0), mode === 'exam' ? pct : 0);
     if (mode === 'exam') store.set(key, best);
     const wrong = qs.map((q, k) => ({ q, a: answers[k] })).filter(x => x.a !== x.q.c);
+    const examId = cfg.id?.replace(/^(tech)-t[0-9]$|^(general)-g[0-9]$|^(extra)-e[0-9]$/, '$1$2$3');
+    const resultApp = quizResultApp(examId);
+    const resultPass = Number.isFinite(p.pass) ? pass : null;
+    const playDetails = 'play.google.com/store/apps/details?id=';
+    let appCard = '', cta = cfg.cta;
+    if (resultApp) {
+      const { exam } = resultApp;
+      const copy = resultPass === null
+        ? `Practise the full ${exam} question bank with timed mock exams and explanations in the free Android app.`
+        : resultPass
+          ? `Passed. Keep it up offline: all ${exam} questions, timed mock exams and explanations in the free Android app.`
+          : `Not there yet. Practise the full ${exam} question bank with explanations in the free Android app.`;
+      appCard = `<div class="cta">${esc(copy)} <a class="btn" id="result-app" href="${esc(resultAppUrl(resultApp))}" target="_blank" rel="noopener">Get the app on Google Play</a></div>`;
+      if (cta?.includes(playDetails)) {
+        // Preserve study-guide links from CTAs that also promoted the app.
+        cta = (cta.match(/<a\b[^>]*>.*?<\/a>/gi) || []).filter(link => !link.includes(playDetails)).join(' ');
+      }
+    }
     app.innerHTML = `<div class="result ${pass ? 'pass' : 'fail'}"><h3>${pass ? 'Pass' : 'Not yet'}: ${right} of ${n} (${pct}%)</h3>
       <p>${mode === 'exam' ? (pass ? 'You would have passed this practice exam. Aim for 85% or more three times in a row before the real one.' : `You need ${p.pass} to pass. Review the questions below and try again.`) : 'Topic practice finished.'}${best && mode === 'exam' ? ` Your best on this device: ${best}%.` : ''}</p></div>
-      <div class="cta">${cfg.cta}</div>
+      ${appCard}
+      ${cta ? `<div class="cta">${cta}</div>` : ''}
       <div class="nav"><button id="again">New practice exam</button></div>
       ${wrong.length ? `<h3>Review (${wrong.length})</h3>` + wrong.map(x => `<div class="rev"><p class="qid">${esc(x.q.id)}</p><p>${esc(x.q.q)}</p><p class="okt">Correct: ${'ABCD'[x.q.c]}. ${esc(x.q.a[x.q.c])}</p>${x.q.x ? `<p class="exp">${esc(x.q.x)}</p>` : ''}${x.a >= 0 ? `<p class="badt">Your answer: ${'ABCD'[x.a]}. ${esc(x.q.a[x.a])}</p>` : '<p class="badt">Not answered</p>'}</div>`).join('') : ''}`;
+    if (resultApp) {
+      const event = { exam: cfg.id, pass: resultPass, src: 'quiz_result' };
+      $('#result-app', app).onclick = () => T('app_cta_click', event);
+      T('app_cta_view', event);
+    }
     $('#again', app).onclick = () => start(app.dataset.part);
     window.scrollTo({ top: app.offsetTop - 12 });
   }
