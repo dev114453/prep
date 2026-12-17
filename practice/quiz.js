@@ -1,5 +1,23 @@
 /* Practice test engine v2 (CDL, citizenship, captain, GMDSS, Canada). Runs fully in the browser. */
 (function () {
+  function quizResultApp(id) {
+    const apps = {
+      grol: ['GROL', 'grol', 'hub_fcc-grol-exam'],
+      part107: ['FAA Part 107', 'dronepilot', 'part107'],
+      epa608: ['EPA 608', 'trades', 'epa608'],
+      canada: ['Canadian ham radio', 'canham', 'canada'],
+      tech: ['US ham Technician', 'hamtech', 'hub_ham-technician-exam'],
+      general: ['US ham General', 'hamgeneral', 'hub_ham-general-exam'],
+      extra: ['US ham Extra', 'hamextra', 'hub_ham-extra-exam'],
+      gmdss: ['GMDSS', 'gmdss', 'gmdss'],
+      cdl: ['CDL', 'cdl', 'cdl'],
+      captain: ['captain', 'radiomarine', 'captain']
+    };
+    if (!Object.prototype.hasOwnProperty.call(apps, id)) return null;
+    const [exam, app, campaign] = apps[id];
+    return { exam, packageId: 'com.developer1021.' + app, campaign };
+  }
+
   const cfg = window.QUIZ; const $ = (s, r = document) => r.querySelector(s);
   const app = $('#app'); if (!app || !cfg) return;
   const LALL = {
@@ -251,15 +269,32 @@
     }
     const wrong = qs.map((q, k) => ({ q, a: answers[k] })).filter(x => x.a !== x.q.c);
     const locked = !!pay && !unlocked(), hidden = locked ? Math.max(0, wrong.filter(x => x.q.x).length - 3) : 0;
+    const resultApp = completed && !locked && (cfg.lang || 'en') === 'en' ? quizResultApp(cfg.id) : null;
+    let appCard = '';
+    if (resultApp) {
+      const { exam, packageId, campaign } = resultApp;
+      const referrer = encodeURIComponent(`utm_source=web&utm_medium=practice&utm_campaign=${campaign}&utm_content=quiz_result`);
+      const url = `https://play.google.com/store/apps/details?id=${packageId}&referrer=${referrer}`;
+      const copy = pass
+        ? `Passed. Keep it up offline: all ${exam} questions, timed mock exams and explanations in the free Android app.`
+        : `Not there yet. Practise the full ${exam} question bank with explanations in the free Android app.`;
+      appCard = `<div class="cta">${esc(copy)} <a class="btn" id="result-app" href="${esc(url)}" target="_blank" rel="noopener">Get the app on Google Play</a></div>`;
+    }
     const missed = wrong.filter(x => x.a >= 0).map(x => x.q);
     let shown = 0; const expOk = x => !locked || (x.q.x && ++shown <= 3);
     app.innerHTML = `<div class="result ${pass ? 'pass' : 'fail'}"><h3>${mode === 'review' ? practiceScore : pass ? L.pass : L.fail}: ${right} ${L.of} ${n} (${pct}%)</h3>
       <p>${mode === 'exam' ? (pass ? L.passed : L.failed(need)) : mode === 'review' ? '' : L.topicDone}${best && mode === 'exam' ? L.best(best) : ''}</p></div>
       ${missed.length ? `<p><button id="retry">${retry} (${missed.length})</button></p>` : ''}
       ${locked && mode !== 'review' ? `<div class="card buy"><h3>${pass ? L.resPass : L.resFail}</h3><ul><li>${L.inc1}</li><li>${L.inc2}</li><li>${L.inc3}</li></ul><p>${L.inc4(pay.price)}</p><p style="margin:0">${buyLink()}</p>${trust()}</div>` : ''}
-      <div class="cta">${cfg.cta}</div>
+      ${appCard}
+      ${!appCard || !cfg.cta.includes('play.google.com/store/apps/details?id=') ? `<div class="cta">${cfg.cta}</div>` : ''}
       <div class="nav"><button id="again">${L.again}</button>${cfg.parts.length > 1 ? `<button class="sec" id="menu">${L.menu}</button>` : ''}</div>
       ${wrong.length ? `<h3>${L.review} (${wrong.length})</h3>` + wrong.map(x => `<div class="rev"><p>${esc(x.q.q)}</p><p class="okt">${L.correct} ${AB[x.q.c]}. ${esc(x.q.a[x.q.c])}</p>${x.q.x && expOk(x) ? `<p class="exp">${esc(x.q.x)}</p>` : ''}${x.a >= 0 ? `<p class="badt">${L.yours} ${AB[x.a]}. ${esc(x.q.a[x.a])}</p>` : `<p class="badt">${L.none}</p>`}</div>`).join('') + (hidden ? `<div class="card buy"><p>${L.moreExp(hidden)}</p><p style="margin:0">${buyLink()}</p></div>` : '') : ''}`;
+    if (resultApp) {
+      const event = { exam: cfg.id, pass, src: 'quiz_result' };
+      $('#result-app', app).onclick = () => T('app_cta_click', event);
+      T('app_cta_view', event);
+    }
     if (missed.length) $('#retry', app).onclick = () => {
       mode = 'review'; qs = shuffle(missed); answers = qs.map(() => -1); i = 0;
       T('quiz_retry_start', { exam: cfg.id, part: part.id, count: qs.length });
