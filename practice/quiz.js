@@ -157,7 +157,8 @@
       const done = key => { grant(key); m.textContent = L.done; setTimeout(menu, 900); };
       if (k.includes('@') && pay.api) {
         fetch(pay.api + '/restore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: k, sku: pay.sku }) })
-          .then(r => r.json()).then(d => { d.unlocked ? done(d.key) : (m.textContent = L.bad); }).catch(() => { m.textContent = L.neterr; });
+          .then(r => { if (!r.ok) throw new Error('Restore unavailable'); return r.json(); })
+          .then(d => { d.unlocked ? done(d.key) : (m.textContent = L.bad); }).catch(() => { m.textContent = L.neterr; });
         return;
       }
       fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
