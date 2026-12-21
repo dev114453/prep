@@ -33,7 +33,7 @@
       wallP: p => `Unlimited practice tests and every topic for a one-time ${p}. No subscription.`, buy: p => `Unlock for ${p}`, have: 'Already paid? Unlock here',
       keyPh: 'Email you paid with (or licence key)', verify: 'Unlock', bad: 'We could not find a purchase for that. Check the spelling, or paste the licence key from your receipt email.',
       waiting: 'Waiting for your payment. This page unlocks by itself when it is done.', paid: 'Payment received. The full version is unlocked on this device. Thank you!', neterr: 'Could not check the key. Check your connection and try again.',
-      done: 'Unlocked. Thank you!', tomorrow: 'Your free test comes back tomorrow.', freeNote: 'Free: one full test per day and the first topic of each test.', fullT: 'Get the full version' },
+      temporary: 'Unlocked on this page. After reloading, restore access with your purchase email.', done: 'Unlocked. Thank you!', tomorrow: 'Your free test comes back tomorrow.', freeNote: 'Free: one full test per day and the first topic of each test.', fullT: 'Get the full version' },
     de: { trust: 'Sichere Zahlung über Gumroad (Karte oder Google Pay). 14 Tage Geld zurück, ohne Angabe von Gründen.', help: 'Probleme beim Bezahlen oder Freischalten? Schreiben Sie uns', helpSub: 'Hilfe zu ', helpBody: 'Was ist passiert (zum Beispiel bei welchem Schritt es hängen blieb)? Wenn Sie bezahlt haben, nennen Sie bitte die E-Mail-Adresse, mit der Sie bezahlt haben.', resFail: 'Üben, bis Sie bestehen', resPass: 'Bleiben Sie sicher über der Bestehensgrenze', inc1: 'Unbegrenzt viele Tests, nicht nur einer pro Tag', inc2: 'Alle Themen, damit Sie gezielt Schwächen üben', inc3: 'Die Erklärung zu jeder falsch beantworteten Frage', inc4: p => `Einmalig ${p}. Kein Abo, kein Konto.`, moreExp: n => `${n} weitere Erklärungen gibt es in der Vollversion.`,
       qof: (a, b) => `Frage ${a} von ${b}`, score: (r, w) => `${r} richtig · ${w} falsch`, why: 'Erklärung:', back: 'Zurück', next: 'Weiter', finish: 'Auswerten',
       passmark: (p, n) => `Bestanden ab ${p} von ${n} richtigen Antworten.`, pass: 'Bestanden', fail: 'Noch nicht bestanden', of: 'von',
@@ -46,7 +46,7 @@
       wallP: p => `Unbegrenzt viele Tests und alle Themen für einmalig ${p}. Kein Abo.`, buy: p => `Für ${p} freischalten`, have: 'Schon bezahlt? Hier freischalten',
       keyPh: 'E-Mail-Adresse vom Kauf (oder Lizenzschlüssel)', verify: 'Freischalten', bad: 'Dazu wurde kein Kauf gefunden. Prüfen Sie die Schreibweise oder fügen Sie den Lizenzschlüssel aus der Kaufbestätigung ein.',
       waiting: 'Wir warten auf Ihre Zahlung. Diese Seite wird danach automatisch freigeschaltet.', paid: 'Zahlung erhalten. Die Vollversion ist auf diesem Gerät freigeschaltet. Vielen Dank!', neterr: 'Der Schlüssel konnte nicht geprüft werden. Bitte prüfen Sie Ihre Verbindung.',
-      done: 'Freigeschaltet. Vielen Dank!', tomorrow: 'Morgen ist wieder ein Test kostenlos.', freeNote: 'Kostenlos: ein kompletter Test pro Tag und das erste Thema.', fullT: 'Vollversion freischalten' },
+      temporary: 'Auf dieser Seite freigeschaltet. Nach dem Neuladen mit der beim Kauf verwendeten E-Mail-Adresse wiederherstellen.', done: 'Freigeschaltet. Vielen Dank!', tomorrow: 'Morgen ist wieder ein Test kostenlos.', freeNote: 'Kostenlos: ein kompletter Test pro Tag und das erste Thema.', fullT: 'Vollversion freischalten' },
     tr: { trust: 'Gumroad ile güvenli ödeme (kart veya Google Pay). 14 gün içinde koşulsuz iade.', help: 'Ödeme veya kilit açma sorunu mu var? Bize yazın', helpSub: 'Yardım: ', helpBody: 'Ne olduğunu yazın (örneğin hangi adımda takıldı). Ödeme yaptıysanız kullandığınız e-posta adresini ekleyin.', resFail: 'Geçene kadar çalışın', resPass: 'Başarınızı koruyun', inc1: 'Sınırsız deneme sınavı, günde bir değil', inc2: 'Tüm konular: zayıf yerlerinizi çalışın', inc3: 'Yanlış yaptığınız her sorunun açıklaması', inc4: p => `Tek seferlik ${p}. Abonelik yok, hesap yok.`, moreExp: n => `${n} açıklama daha tam sürümde.`,
       qof: (a, b) => `Soru ${a} / ${b}`, score: (r, w) => `${r} doğru · ${w} yanlış`, why: 'Açıklama:', back: 'Geri', next: 'İleri', finish: 'Bitir',
       passmark: (p, n) => `Geçmek için ${n} sorudan ${p} doğru gerekir.`, pass: 'Geçtiniz', fail: 'Henüz olmadı', of: '/',
@@ -59,7 +59,7 @@
       wallP: p => `Sınırsız test ve tüm konular, tek seferlik ${p}. Abonelik yok.`, buy: p => `${p} karşılığında aç`, have: 'Ödeme yaptınız mı? Buradan açın',
       keyPh: 'Ödemede kullandığınız e-posta (veya lisans anahtarı)', verify: 'Kilidi aç', bad: 'Bu bilgiyle bir satın alma bulunamadı. Yazımı kontrol edin veya makbuz e-postasındaki lisans anahtarını yapıştırın.',
       waiting: 'Ödemeniz bekleniyor. Tamamlandığında bu sayfa kendiliğinden açılır.', paid: 'Ödeme alındı. Tam sürüm bu cihazda açıldı. Teşekkürler!', neterr: 'Kontrol edilemedi. Bağlantınızı kontrol edip tekrar deneyin.',
-      done: 'Kilit açıldı. Teşekkürler!', tomorrow: 'Ücretsiz testiniz yarın yenilenir.', freeNote: 'Ücretsiz: günde bir tam test ve her testin ilk konusu.', fullT: 'Tam sürümü alın' },
+      temporary: 'Bu sayfada kilit açıldı. Yeniledikten sonra satın alma sırasında kullandığınız e-posta adresiyle erişimi geri yükleyin.', done: 'Kilit açıldı. Teşekkürler!', tomorrow: 'Ücretsiz testiniz yarın yenilenir.', freeNote: 'Ücretsiz: günde bir tam test ve her testin ilk konusu.', fullT: 'Tam sürümü alın' },
     ar: { trust: 'دفع آمن عبر Gumroad (بطاقة أو Google Pay). استرداد خلال 14 يومًا دون سؤال.', help: 'مشكلة في الدفع أو فتح النسخة؟ راسلنا', helpSub: 'مساعدة: ', helpBody: 'أخبرنا بما حدث (مثل الخطوة التي توقف عندها). إذا دفعت، فاذكر البريد الإلكتروني الذي استخدمته.', resFail: 'تدرّب حتى تنجح', resPass: 'حافظ على مستوى نجاحك', inc1: 'اختبارات تدريبية غير محدودة، وليس اختبارًا واحدًا يوميًا', inc2: 'كل المواضيع لتتدرّب على نقاط ضعفك', inc3: 'شرح لكل سؤال تخطئ فيه', inc4: p => `مرة واحدة ${p}. بلا اشتراك وبلا حساب.`, moreExp: n => `${n} شروح إضافية في النسخة الكاملة.`,
       qof: (a, b) => `السؤال ${a} من ${b}`, score: (r, w) => `${r} صحيحة · ${w} خاطئة`, why: 'الشرح:', back: 'السابق', next: 'التالي', finish: 'إنهاء',
       passmark: (p, n) => `للنجاح تحتاج إلى ${p} إجابة صحيحة من ${n}.`, pass: 'ناجح', fail: 'لم تنجح بعد', of: 'من',
@@ -72,11 +72,25 @@
       wallP: p => `اختبارات غير محدودة وجميع المواضيع مقابل ${p} تُدفع مرة واحدة. بدون اشتراك.`, buy: p => `افتح مقابل ${p}`, have: 'دفعت بالفعل؟ افتح من هنا',
       keyPh: 'البريد الإلكتروني الذي دفعت به (أو مفتاح الترخيص)', verify: 'فتح', bad: 'لم نعثر على عملية شراء بهذه البيانات. تحقق من الكتابة أو الصق مفتاح الترخيص من رسالة الإيصال.',
       waiting: 'بانتظار إتمام الدفع. ستُفتح هذه الصفحة تلقائيًا عند اكتماله.', paid: 'تم استلام الدفع. النسخة الكاملة مفتوحة على هذا الجهاز. شكرًا لك!', neterr: 'تعذّر التحقق. تأكد من اتصالك وحاول مرة أخرى.',
-      done: 'تم الفتح. شكرًا لك!', tomorrow: 'اختبارك المجاني يتجدد غدًا.', freeNote: 'مجانًا: اختبار كامل واحد يوميًا والموضوع الأول من كل اختبار.', fullT: 'احصل على النسخة الكاملة' }
+      temporary: 'تم فتح هذه الصفحة. بعد إعادة التحميل، استعد الوصول باستخدام البريد الإلكتروني الذي اشتريت به.', done: 'تم الفتح. شكرًا لك!', tomorrow: 'اختبارك المجاني يتجدد غدًا.', freeNote: 'مجانًا: اختبار كامل واحد يوميًا والموضوع الأول من كل اختبار.', fullT: 'احصل على النسخة الكاملة' }
   };
   const L = Object.assign({}, LALL.en, LALL[cfg.lang || 'en']);
   let pool = null, qs = [], i = 0, answers = [], mode = 'exam', part = null, showTr = !!cfg.tr;
-  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  // Storage can be blocked or full. Keep only checkout state in this page
+  // when writes fail, never an extra copy of the licence or quiz history.
+  const temporary = new Map();
+  const store = {
+    get(k) {
+      if (temporary.has(k)) return temporary.get(k);
+      try { return localStorage.getItem(k); } catch (e) { return null; }
+    },
+    set(k, v) {
+      try { localStorage.setItem(k, v); temporary.delete(k); }
+      catch (e) {
+        if (pay && (k === 'buy-token' || k === 'pending-' + pay.sku || k === 'unlock-' + pay.sku)) temporary.set(k, v);
+      }
+    }
+  };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
   const AB = 'ABCD';
@@ -118,7 +132,7 @@
     else if (!app.querySelector('.opts')) menu();
     const ok = document.createElement('div');
     ok.className = 'result pass'; ok.setAttribute('role', 'status');
-    ok.textContent = L.paid; app.prepend(ok);
+    ok.textContent = temporary.has('unlock-' + pay.sku) ? L.temporary : L.paid; app.prepend(ok);
   }
   window.addEventListener('storage', e => {
     if (pool && pay && e.key === 'unlock-' + pay.sku && unlocked()) showUnlock();
@@ -154,7 +168,7 @@
     $('#menu', app).onclick = menu;
     if (pay) $('#vk', app).onclick = () => {
       const k = $('#key', app).value.trim(), m = $('#km', app); if (!k) return; m.textContent = '…';
-      const done = key => { grant(key); m.textContent = L.done; setTimeout(menu, 900); };
+      const done = key => { grant(key); m.textContent = L.done; setTimeout(temporary.has('unlock-' + pay.sku) ? showUnlock : menu, 900); };
       if (k.includes('@') && pay.api) {
         fetch(pay.api + '/restore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: k, sku: pay.sku }) })
           .then(r => { if (!r.ok) throw new Error('Restore unavailable'); return r.json(); })
