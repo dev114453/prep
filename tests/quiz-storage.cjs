@@ -49,6 +49,30 @@ async function open(file, shared = new Map()) {
 }
 (async () => {
   const file = require('node:path').join(__dirname, '../practice/quiz.js');
+  const returning = await open(file);
+  returning.get('#ul2').onclick({preventDefault() {}});
+  await returning.restoreWith(Response.json({unlocked: false}, {status: 503}));
+  assert.match(returning.get('#km').textContent, /try again/);
+  let respond;
+  const pending = returning.restoreWith(new Promise(resolve => { respond = resolve; }));
+  returning.get('#menu').onclick();
+  returning.start();
+  returning.get('k1').onclick();
+  respond(Response.json({unlocked: true, key: 'synthetic'}));
+  await pending;
+  await idle();
+  assert.ok(returning.get('#next'), 'A delayed restore must preserve the answered question');
+  assert.equal(returning.app.notice, 'Unlocked. Thank you!');
+  assert.equal(returning.events.includes('purchase'), false);
+  for (let i = 1; i < 4; i++) {
+    returning.get('#next').onclick();
+    returning.get('k1').onclick();
+  }
+  returning.get('#finish').onclick();
+  assert.equal(returning.app.innerHTML.match(/class="exp"/g)?.length, 4);
+  assert.doesNotMatch(returning.app.innerHTML, /buygo/);
+  assert.equal(returning.events.filter(e => e === 'quiz_complete').length, 1);
+
   const denied = () => { throw new Error('Storage disabled'); };
   for (const storage of [{ get: denied, set: denied }, { get: () => null, set: denied }]) {
     const quiz = await open(file, storage);

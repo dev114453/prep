@@ -126,13 +126,13 @@
   const trust = () => `<p class="small trust">${L.trust}</p>`;
   const grant = k => { store.set('unlock-' + pay.sku, '1'); if (k) store.set('key-' + pay.sku, k); store.set('pending-' + pay.sku, ''); };
   // Refresh the current screen without scoring a completed exam a second time.
-  function showUnlock() {
+  function showUnlock(message = L.paid) {
     clearInterval(poll); poll = null;
     if (app.querySelector('#again')) showResults();
     else if (!app.querySelector('.opts')) menu();
     const ok = document.createElement('div');
     ok.className = 'result pass'; ok.setAttribute('role', 'status');
-    ok.textContent = temporary.has('unlock-' + pay.sku) ? L.temporary : L.paid; app.prepend(ok);
+    ok.textContent = temporary.has('unlock-' + pay.sku) ? L.temporary : message; app.prepend(ok);
   }
   window.addEventListener('storage', e => {
     if (pool && pay && e.key === 'unlock-' + pay.sku && unlocked()) showUnlock();
@@ -168,7 +168,7 @@
     $('#menu', app).onclick = menu;
     if (pay) $('#vk', app).onclick = () => {
       const k = $('#key', app).value.trim(), m = $('#km', app); if (!k) return; m.textContent = '…';
-      const done = key => { grant(key); m.textContent = L.done; setTimeout(temporary.has('unlock-' + pay.sku) ? showUnlock : menu, 900); };
+      const done = key => { grant(key); m.textContent = L.done; setTimeout(() => showUnlock(L.done), 900); };
       if (k.includes('@') && pay.api) {
         fetch(pay.api + '/restore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: k, sku: pay.sku }) })
           .then(r => { if (!r.ok) throw new Error('Restore unavailable'); return r.json(); })
