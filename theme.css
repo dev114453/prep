@@ -791,11 +791,11 @@ summary:hover { color: var(--brand); }
 .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 
 /* Vibrant gradient domain icon tiles */
-.badge-ico {
+.grid a .badge-ico, .badge-ico {
   width: 40px; height: 40px; border-radius: 12px;
   display: inline-flex; align-items: center; justify-content: center;
   font-family: var(--font-head); font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
-  color: #ffffff;
+  color: #ffffff; margin-top: 0; line-height: 1;
 }
 .ico-radio { background: linear-gradient(135deg, #4f46e5, #06b6d4); box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45); }
 .ico-drive { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.42); }
@@ -803,7 +803,8 @@ summary:hover { color: var(--brand); }
 .ico-cit   { background: linear-gradient(135deg, #8b5cf6, #ec4899); box-shadow: 0 6px 16px -4px rgba(139, 92, 246, 0.42); }
 .ico-tech  { background: linear-gradient(135deg, #0f172a, #334155); box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.40); }
 
-.card-tag {
+.grid a .card-tag, .card-tag {
+  display: inline-flex; align-items: center; margin-top: 0;
   font-family: var(--font-head); font-size: 11px; font-weight: 700;
   color: var(--brand); background: var(--brand-soft); border: 1px solid var(--brand-line);
   padding: 3px 9px; border-radius: 99px; font-variant-numeric: tabular-nums;
