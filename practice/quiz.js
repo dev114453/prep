@@ -1,21 +1,22 @@
 /* Practice test engine v2 (CDL, citizenship, captain, GMDSS, Canada). Runs fully in the browser. */
 (function () {
   function quizResultApp(id) {
+    const IOS_RADIO = 'https://apps.apple.com/us/app/ham-radio-captain-exam-prep/id6836484774';
     const apps = {
-      grol: ['GROL', 'grol', 'hub_fcc-grol-exam'],
-      part107: ['FAA Part 107', 'dronepilot', 'part107'],
-      epa608: ['EPA 608', 'trades', 'epa608'],
-      canada: ['Canadian ham radio', 'canham', 'canada'],
-      tech: ['US ham Technician', 'hamtech', 'hub_ham-technician-exam'],
-      general: ['US ham General', 'hamgeneral', 'hub_ham-general-exam'],
-      extra: ['US ham Extra', 'hamextra', 'hub_ham-extra-exam'],
-      gmdss: ['GMDSS', 'gmdss', 'gmdss'],
-      cdl: ['CDL', 'cdl', 'cdl'],
-      captain: ['captain', 'radiomarine', 'captain']
+      grol: ['GROL', 'grol', 'hub_fcc-grol-exam', IOS_RADIO],
+      part107: ['FAA Part 107', 'dronepilot', 'part107', null],
+      epa608: ['EPA 608', 'trades', 'epa608', null],
+      canada: ['Canadian ham radio', 'canham', 'canada', 'https://apps.apple.com/ca/app/ham-radio-captain-exam-prep/id6836484774'],
+      tech: ['US ham Technician', 'hamtech', 'hub_ham-technician-exam', IOS_RADIO],
+      general: ['US ham General', 'hamgeneral', 'hub_ham-general-exam', IOS_RADIO],
+      extra: ['US ham Extra', 'hamextra', 'hub_ham-extra-exam', IOS_RADIO],
+      gmdss: ['GMDSS', 'gmdss', 'gmdss', IOS_RADIO],
+      cdl: ['CDL', 'cdl', 'cdl', null],
+      captain: ['captain', 'radiomarine', 'captain', IOS_RADIO]
     };
     if (!Object.prototype.hasOwnProperty.call(apps, id)) return null;
-    const [exam, app, campaign] = apps[id];
-    return { exam, packageId: 'com.developer1021.' + app, campaign };
+    const [exam, app, campaign, iosUrl] = apps[id];
+    return { exam, packageId: 'com.developer1021.' + app, campaign, iosUrl };
   }
 
   const cfg = window.QUIZ; const $ = (s, r = document) => r.querySelector(s);
@@ -287,13 +288,15 @@
     const resultApp = completed && !locked && (cfg.lang || 'en') === 'en' ? quizResultApp(cfg.id) : null;
     let appCard = '';
     if (resultApp) {
-      const { exam, packageId, campaign } = resultApp;
+      const { exam, packageId, campaign, iosUrl } = resultApp;
       const referrer = encodeURIComponent(`utm_source=web&utm_medium=practice&utm_campaign=${campaign}&utm_content=quiz_result`);
       const url = `https://play.google.com/store/apps/details?id=${packageId}&referrer=${referrer}`;
+      const plat = iosUrl ? 'Android &amp; iPhone' : 'Android';
       const copy = pass
-        ? `Passed. Keep it up offline: all ${exam} questions, timed mock exams and explanations in the free Android app.`
-        : `Not there yet. Practise the full ${exam} question bank with explanations in the free Android app.`;
-      appCard = `<div class="cta">${esc(copy)} <a class="btn" id="result-app" href="${esc(url)}" target="_blank" rel="noopener">Get the app on Google Play</a></div>`;
+        ? `Passed. Keep it up offline: all ${exam} questions, timed mock exams and explanations in our free ${plat} app.`
+        : `Not there yet. Practise the full ${exam} question bank with explanations in our free ${plat} app.`;
+      const iosBtn = iosUrl ? ` <a class="btn btn-sec" id="result-app-ios" href="${esc(iosUrl)}" target="_blank" rel="noopener">iPhone · App Store</a>` : '';
+      appCard = `<div class="cta"><h3 style="margin:0 0 6px">Practise offline on ${plat}</h3><p class="small" style="margin:0">${copy}</p><div class="cta-actions"><a class="btn" id="result-app" href="${esc(url)}" target="_blank" rel="noopener">Android · Google Play</a>${iosBtn}</div></div>`;
     }
     const missed = wrong.filter(x => x.a >= 0).map(x => x.q);
     let shown = 0; const expOk = x => !locked || (x.q.x && ++shown <= 3);
