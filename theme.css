@@ -878,3 +878,138 @@ footer a:hover { color: var(--brand); }
   .card { padding: 18px; }
   .exam-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Domain-Specific Color Worlds (Bespoke Exam Identity) ---------- */
+body[data-domain="driving"] {
+  --brand: #d97706; --brand-2: #ea580c; --brand-hover: #b45309;
+  --brand-soft: rgba(217, 119, 6, 0.10); --brand-line: rgba(217, 119, 6, 0.28);
+  --shadow-glow: 0 10px 30px -6px rgba(217, 119, 6, 0.42);
+}
+body[data-domain="driving"] .hero {
+  background: linear-gradient(135deg, #111827 0%, #451a03 48%, #9a3412 85%, #d97706 100%);
+}
+body[data-domain="driving"] .hero h1 em {
+  background: linear-gradient(90deg, #fde68a, #fbbf24, #fb923c);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body[data-domain="driving"] .exam-grid button, body[data-domain="driving"] .buy button, body[data-domain="driving"] .nav button:not(.sec), body[data-domain="driving"] a.btn:not(.btn-sec) {
+  background: linear-gradient(135deg, #d97706, #ea580c);
+}
+body[data-domain="driving"] .exam-grid .card::before {
+  background: linear-gradient(90deg, #f59e0b, #ea580c, #dc2626);
+}
+
+body[data-domain="maritime"] {
+  --brand: #0284c7; --brand-2: #0d9488; --brand-hover: #0369a1;
+  --brand-soft: rgba(2, 132, 199, 0.10); --brand-line: rgba(2, 132, 199, 0.26);
+  --shadow-glow: 0 10px 30px -6px rgba(2, 132, 199, 0.42);
+}
+body[data-domain="maritime"] .hero {
+  background: linear-gradient(135deg, #04182b 0%, #0c4a6e 52%, #0f766e 100%);
+}
+body[data-domain="maritime"] .hero h1 em {
+  background: linear-gradient(90deg, #7dd3fc, #2dd4bf, #6ee7b7);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body[data-domain="maritime"] .exam-grid button, body[data-domain="maritime"] .buy button, body[data-domain="maritime"] .nav button:not(.sec), body[data-domain="maritime"] a.btn:not(.btn-sec) {
+  background: linear-gradient(135deg, #0284c7, #0d9488);
+}
+body[data-domain="maritime"] .exam-grid .card::before {
+  background: linear-gradient(90deg, #0284c7, #06b6d4, #10b981);
+}
+
+body[data-domain="aviation"] {
+  --brand: #2563eb; --brand-2: #0284c7; --brand-hover: #1d4ed8;
+  --brand-soft: rgba(37, 99, 235, 0.10); --brand-line: rgba(37, 99, 235, 0.26);
+  --shadow-glow: 0 10px 30px -6px rgba(37, 99, 235, 0.42);
+}
+body[data-domain="aviation"] .hero {
+  background: linear-gradient(135deg, #06132b 0%, #1e3a8a 52%, #0284c7 100%);
+}
+body[data-domain="aviation"] .hero h1 em {
+  background: linear-gradient(90deg, #93c5fd, #38bdf8, #a5f3fc);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body[data-domain="aviation"] .exam-grid button, body[data-domain="aviation"] .buy button, body[data-domain="aviation"] .nav button:not(.sec), body[data-domain="aviation"] a.btn:not(.btn-sec) {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+}
+body[data-domain="aviation"] .exam-grid .card::before {
+  background: linear-gradient(90deg, #2563eb, #0ea5e9, #22d3ee);
+}
+
+body[data-domain="trades"] {
+  --brand: #059669; --brand-2: #0d9488; --brand-hover: #047857;
+  --brand-soft: rgba(5, 150, 105, 0.10); --brand-line: rgba(5, 150, 105, 0.26);
+  --shadow-glow: 0 10px 30px -6px rgba(5, 150, 105, 0.42);
+}
+body[data-domain="trades"] .hero {
+  background: linear-gradient(135deg, #052e16 0%, #065f46 54%, #0f766e 100%);
+}
+body[data-domain="trades"] .hero h1 em {
+  background: linear-gradient(90deg, #6ee7b7, #34d399, #5eead4);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body[data-domain="trades"] .exam-grid button, body[data-domain="trades"] .buy button, body[data-domain="trades"] .nav button:not(.sec), body[data-domain="trades"] a.btn:not(.btn-sec) {
+  background: linear-gradient(135deg, #059669, #0d9488);
+}
+body[data-domain="trades"] .exam-grid .card::before {
+  background: linear-gradient(90deg, #10b981, #14b8a6, #06b6d4);
+}
+
+body[data-domain="medical"] {
+  --brand: #0d9488; --brand-2: #e11d48; --brand-hover: #0f766e;
+  --brand-soft: rgba(13, 148, 136, 0.10); --brand-line: rgba(13, 148, 136, 0.26);
+  --shadow-glow: 0 10px 30px -6px rgba(13, 148, 136, 0.42);
+}
+body[data-domain="medical"] .hero {
+  background: linear-gradient(135deg, #0f172a 0%, #115e59 54%, #881337 100%);
+}
+body[data-domain="medical"] .hero h1 em {
+  background: linear-gradient(90deg, #5eead4, #fda4af, #fbcfe8);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body[data-domain="medical"] .exam-grid button, body[data-domain="medical"] .buy button, body[data-domain="medical"] .nav button:not(.sec), body[data-domain="medical"] a.btn:not(.btn-sec) {
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+}
+body[data-domain="medical"] .exam-grid .card::before {
+  background: linear-gradient(90deg, #14b8a6, #06b6d4, #f43f5e);
+}
+
+body[data-domain="citizenship"] {
+  --brand: #7c3aed; --brand-2: #db2777; --brand-hover: #6d28d9;
+  --brand-soft: rgba(124, 58, 237, 0.10); --brand-line: rgba(124, 58, 237, 0.26);
+  --shadow-glow: 0 10px 30px -6px rgba(124, 58, 237, 0.42);
+}
+body[data-domain="citizenship"] .hero {
+  background: linear-gradient(135deg, #150e28 0%, #4c1d95 54%, #9d174d 100%);
+}
+body[data-domain="citizenship"] .hero h1 em {
+  background: linear-gradient(90deg, #ddd6fe, #f9a8d4, #fde68a);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body[data-domain="citizenship"] .exam-grid button, body[data-domain="citizenship"] .buy button, body[data-domain="citizenship"] .nav button:not(.sec), body[data-domain="citizenship"] a.btn:not(.btn-sec) {
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+}
+body[data-domain="citizenship"] .exam-grid .card::before {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #f59e0b);
+}
+
+body[data-domain="finance"] {
+  --brand: #059669; --brand-2: #1e293b; --brand-hover: #047857;
+  --brand-soft: rgba(5, 150, 105, 0.10); --brand-line: rgba(5, 150, 105, 0.26);
+  --shadow-glow: 0 10px 30px -6px rgba(5, 150, 105, 0.42);
+}
+body[data-domain="finance"] .hero {
+  background: linear-gradient(135deg, #09131c 0%, #1e293b 52%, #065f46 100%);
+}
+body[data-domain="finance"] .hero h1 em {
+  background: linear-gradient(90deg, #6ee7b7, #34d399, #7dd3fc);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body[data-domain="finance"] .exam-grid button, body[data-domain="finance"] .buy button, body[data-domain="finance"] .nav button:not(.sec), body[data-domain="finance"] a.btn:not(.btn-sec) {
+  background: linear-gradient(135deg, #059669, #0284c7);
+}
+body[data-domain="finance"] .exam-grid .card::before {
+  background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+}
+
