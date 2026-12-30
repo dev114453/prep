@@ -1,21 +1,22 @@
 /* Practice test engine: one question per group (like the real exam) or every question in a topic. Runs fully in the browser. */
 (function () {
   function quizResultApp(id) {
+    const IOS_RADIO = 'https://apps.apple.com/us/app/ham-radio-captain-exam-prep/id6836484774';
     const apps = {
-      grol: ['GROL', 'grol', 'hub_fcc-grol-exam'],
-      part107: ['FAA Part 107', 'dronepilot', 'part107'],
-      epa608: ['EPA 608', 'trades', 'epa608'],
-      canada: ['Canadian ham radio', 'canham', 'canada'],
-      tech: ['US ham Technician', 'hamtech', 'hub_ham-technician-exam'],
-      general: ['US ham General', 'hamgeneral', 'hub_ham-general-exam'],
-      extra: ['US ham Extra', 'hamextra', 'hub_ham-extra-exam'],
-      gmdss: ['GMDSS', 'gmdss', 'gmdss'],
-      cdl: ['CDL', 'cdl', 'cdl'],
-      captain: ['captain', 'radiomarine', 'captain']
+      grol: ['GROL', 'grol', 'hub_fcc-grol-exam', IOS_RADIO],
+      part107: ['FAA Part 107', 'dronepilot', 'part107', null],
+      epa608: ['EPA 608', 'trades', 'epa608', null],
+      canada: ['Canadian ham radio', 'canham', 'canada', 'https://apps.apple.com/ca/app/ham-radio-captain-exam-prep/id6836484774'],
+      tech: ['US ham Technician', 'hamtech', 'hub_ham-technician-exam', IOS_RADIO],
+      general: ['US ham General', 'hamgeneral', 'hub_ham-general-exam', IOS_RADIO],
+      extra: ['US ham Extra', 'hamextra', 'hub_ham-extra-exam', IOS_RADIO],
+      gmdss: ['GMDSS', 'gmdss', 'gmdss', IOS_RADIO],
+      cdl: ['CDL', 'cdl', 'cdl', null],
+      captain: ['captain', 'radiomarine', 'captain', IOS_RADIO]
     };
     if (!Object.prototype.hasOwnProperty.call(apps, id)) return null;
-    const [exam, app, campaign] = apps[id];
-    return { exam, packageId: 'com.developer1021.' + app, campaign };
+    const [exam, app, campaign, iosUrl] = apps[id];
+    return { exam, packageId: 'com.developer1021.' + app, campaign, iosUrl };
   }
 
   function resultAppUrl({ packageId, campaign }) {
@@ -78,13 +79,15 @@
     const playDetails = 'play.google.com/store/apps/details?id=';
     let appCard = '', cta = cfg.cta;
     if (resultApp) {
-      const { exam } = resultApp;
+      const { exam, iosUrl } = resultApp;
+      const platform = iosUrl ? 'Android and iPhone' : 'Android';
+      const iosBtn = iosUrl ? ` <a class="btn btn-sec" id="result-app-ios" href="${esc(iosUrl)}" target="_blank" rel="noopener">iPhone · App Store</a>` : '';
       const copy = resultPass === null
-        ? `Practise the full ${exam} question bank with timed mock exams and explanations in the free Android app.`
+        ? `Practise the full ${exam} question bank with timed mock exams and explanations in the free app for ${platform}.`
         : resultPass
-          ? `Passed. Keep it up offline: all ${exam} questions, timed mock exams and explanations in the free Android app.`
-          : `Not there yet. Practise the full ${exam} question bank with explanations in the free Android app.`;
-      appCard = `<div class="cta">${esc(copy)} <a class="btn" id="result-app" href="${esc(resultAppUrl(resultApp))}" target="_blank" rel="noopener">Get the app on Google Play</a></div>`;
+          ? `Passed. Keep it up offline: all ${exam} questions, timed mock exams and explanations in the free app for ${platform}.`
+          : `Not there yet. Practise the full ${exam} question bank with explanations in the free app for ${platform}.`;
+      appCard = `<div class="cta">${esc(copy)} <a class="btn" id="result-app" href="${esc(resultAppUrl(resultApp))}" target="_blank" rel="noopener">Get the app on Google Play</a>${iosBtn}</div>`;
       if (cta?.includes(playDetails)) {
         // Preserve study-guide links from CTAs that also promoted the app.
         cta = (cta.match(/<a\b[^>]*>.*?<\/a>/gi) || []).filter(link => !link.includes(playDetails)).join(' ');

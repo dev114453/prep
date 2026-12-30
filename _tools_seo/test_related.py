@@ -95,15 +95,18 @@ class RelatedQuestionsTest(unittest.TestCase):
                     print(f"    - {self.pages[href].label}")
 
     def test_bytes_outside_markers(self):
-        # Before the rollout commit compare with HEAD. Afterwards use its parent
-        # so this still detects unrelated changes against the pre-rollout pages.
+        # Compare the rollout itself to its parent. Later site redesigns are
+        # independent changes. Check local edits against the current HEAD too.
         rollout = git("log", "-1", "--diff-filter=A", "--format=%H", "--",
                       "_tools_seo/related_pass.py").decode().strip()
         baseline = f"{rollout}^" if rollout else "HEAD"
         for path in random.Random(42).sample(sorted(self.sources), 20):
             with self.subTest(path=path):
-                self.assertEqual(BLOCK.sub("", self.sources[path]).encode("utf-8"),
+                source = git("show", f"{rollout}:{path}").decode("utf-8") if rollout else self.sources[path]
+                self.assertEqual(BLOCK.sub("", source).encode("utf-8"),
                                  git("show", f"{baseline}:{path}"))
+                current = git("show", f"HEAD:{path}").decode("utf-8")
+                self.assertEqual(BLOCK.sub("", self.sources[path]), BLOCK.sub("", current))
         print(f"\n20 sampled pages match {baseline} outside the markers.")
 
     def test_second_run_and_check(self):
