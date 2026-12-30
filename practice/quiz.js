@@ -320,13 +320,15 @@
     window.scrollTo({ top: app.offsetTop - 12 });
   }
   function menu() {
-    const top = pay && !unlocked() ? `<div class="card buy"><h3>${L.fullT}</h3><p>${L.wallP(pay.price)}</p><p style="margin:0">${buyLink()} &nbsp; <a href="#" id="ul2">${L.have}</a></p>${trust()}</div>` : '';
-    app.innerHTML = top + cfg.parts.map(p => {
+    const cards = '<div class="exam-grid">' + cfg.parts.map(p => {
       const saved = progress(p);
       const tops = (p.topics || []).map(id => pool.sections.find(s => s.id === id)).filter(Boolean);
-      return `<div class="card"><h3>${esc(p.title)}</h3><p>${L.desc(p.n, p.pass)}${p.note ? ' ' + esc(p.note) : ''}</p><button data-start="${p.id}">${saved ? resume + " (" + saved.answers.filter(a => a >= 0).length + "/" + saved.questions.length + ")" : L.start}</button>
-      ${tops.length ? `<details><summary>${L.topic}</summary><ul class="topics">${tops.map((s, k) => `<li><a href="#" data-part="${p.id}" data-topic="${s.id}">${k > 0 && !unlocked() ? '🔒 ' : ''}${esc(s.title)}</a></li>`).join('')}</ul></details>` : ''}</div>`;
-    }).join('') + (unlocked() || !pay ? '' : `<p class="small">${L.freeNote}${pay ? ` <a href="#" id="ul">${L.wallAll}</a>` : ''}</p>${helpLink()}`);
+      const pctPass = Math.round(p.pass / p.n * 100);
+      return `<div class="card"><span class="exam-meta">${p.n} questions · ${pctPass}% to pass</span><h3>${esc(p.title)}</h3><p class="small">${L.desc(p.n, p.pass)}${p.note ? ' ' + esc(p.note) : ''}</p><div style="margin-top:auto;padding-top:10px"><button data-start="${p.id}">${saved ? resume + " (" + saved.answers.filter(a => a >= 0).length + "/" + saved.questions.length + ")" : L.start} →</button></div>
+      ${tops.length ? `<details><summary>${L.topic} (${tops.length})</summary><ul class="topics">${tops.map((s, k) => `<li><a href="#" data-part="${p.id}" data-topic="${s.id}">${k > 0 && !unlocked() ? '🔒 ' : ''}${esc(s.title)}</a></li>`).join('')}</ul></details>` : ''}</div>`;
+    }).join('') + '</div>';
+    const buyBanner = pay && !unlocked() ? `<div class="card buy"><div class="buy-banner"><div class="buy-copy"><h3>${L.fullT}</h3><p>${L.wallP(pay.price)}</p></div><div class="buy-actions">${buyLink()}<a href="#" id="ul2" class="small" style="font-weight:600">${L.have}</a></div></div>${trust()}</div>` : '';
+    app.innerHTML = cards + buyBanner + (unlocked() || !pay ? '' : `<p class="small">${L.freeNote}${pay ? ` <a href="#" id="ul">${L.wallAll}</a>` : ''}</p>${helpLink()}`);
     ['#ul', '#ul2'].forEach(id => { $(id, app) && ($(id, app).onclick = e => { e.preventDefault(); wall(cfg.parts[0], 'all'); }); });
     watch(true);
     app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => start(b.dataset.start));
