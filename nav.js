@@ -11,6 +11,16 @@
   var inner = hdr && hdr.querySelector('.in');
   if (!hdr || !nav || !inner) return;
 
+  // Upgrade site-wide brand mark to Oak Glen Prep (Leaf-Shield SVG)
+  var logo = hdr.querySelector('a.logo');
+  if (logo) {
+    logo.innerHTML =
+      '<i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none">' +
+      '<path d="M12 2.5 4.5 5.5v6.2c0 4.8 3.2 8.2 7.5 9.8 4.3-1.6 7.5-5 7.5-9.8V5.5L12 2.5Z" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/>' +
+      '<path d="M12 17.2V7.8M12 13.6l3.3-2.6M12 11.2 8.7 8.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg></i><span>Oak Glen Prep</span>';
+  }
+
   var CATS = [
     {
       title: 'Radio & Maritime',
@@ -67,9 +77,10 @@
       '<span>Exams</span>' +
       '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>' +
     '</button>' +
-    '<a class="nav-direct" href="/canada-ham/"' + (isActive('/canada-ham/') ? ' aria-current="page"' : '') + '>Ham Radio</a>' +
-    '<a class="nav-direct" href="/cdl/"' + (isActive('/cdl/') ? ' aria-current="page"' : '') + '>CDL</a>' +
-    '<a class="nav-direct" href="/einbuergerungstest/"' + (isActive('/einbuergerungstest/') ? ' aria-current="page"' : '') + '>Citizenship</a>' +
+    '<a class="nav-direct" href="/exams/radio/"' + (isActive('/exams/radio/') || isActive('/canada-ham/') ? ' aria-current="page"' : '') + '>Radio</a>' +
+    '<a class="nav-direct" href="/exams/driving-aviation/"' + (isActive('/exams/driving-aviation/') || isActive('/cdl/') ? ' aria-current="page"' : '') + '>CDL &amp; FAA</a>' +
+    '<a class="nav-direct" href="/exams/citizenship/"' + (isActive('/exams/citizenship/') || isActive('/einbuergerungstest/') ? ' aria-current="page"' : '') + '>Citizenship</a>' +
+    '<a class="nav-direct" href="/android-system-design/"' + (isActive('/android-system-design/') ? ' aria-current="page"' : '') + '>Android</a>' +
     '<a class="nav-direct" href="/guides/"' + (isActive('/guides/') ? ' aria-current="page"' : '') + '>Guides</a>' +
     '<button type="button" class="theme-btn" id="s21-theme-btn" title="Toggle dark mode" aria-label="Toggle dark mode"></button>';
 
